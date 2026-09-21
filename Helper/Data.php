@@ -47,11 +47,25 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     }
 
     /**
+     * Strip every '<' from a value emitted inside a style element.
+     *
+     * A raw '<' would let the value close the style element or open another tag; custom css has
+     * no legitimate use of one.
+     *
+     * @param string $value
+     * @return string
+     */
+    public function sanitizeCssBlock($value)
+    {
+        return str_replace('<', '', (string)$value);
+    }
+
+    /**
      * @return string
      */
     public function getCustomCSS()
     {
-        return trim($this->_quickviewOptions['general']['custom_css'] ?? '');
+        return $this->sanitizeCssBlock(trim($this->_quickviewOptions['general']['custom_css'] ?? ''));
     }
 
     /**
@@ -59,7 +73,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
      */
     public function getCloseSeconds()
     {
-        return trim($this->_quickviewOptions['general']['close_quickview'] ?? '');
+        return (int)trim($this->_quickviewOptions['general']['close_quickview'] ?? '');
     }
 
     /**
@@ -83,7 +97,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
      */
     public function getZoomType()
     {
-        return  (boolean)isset($this->_quickviewOptions['general']['zoom_eventtype']) ?
+        return  (bool)isset($this->_quickviewOptions['general']['zoom_eventtype']) ?
             $this->_quickviewOptions['general']['zoom_eventtype'] : false;
     }
 

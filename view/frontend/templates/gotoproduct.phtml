@@ -2,8 +2,8 @@
 <div class="box-gotoproduct">
     <div class="fieldset">
         <div class="actions">
-            <a target="_parent" href="<?php /* @noEscape */ echo $this->getProduct()->getProductUrl() ?>" title="<?php /* @noEscape */ echo $buttonTitle ?>" class="action primary" id="product-gotoproduct-button">
-                <span><?php /* @noEscape */ echo $buttonTitle ?></span>
+            <a target="_parent" href="<?= $block->escapeUrl($this->getProduct()->getProductUrl()) ?>" title="<?= $block->escapeHtmlAttr($buttonTitle) ?>" class="action primary" id="product-gotoproduct-button">
+                <span><?= $block->escapeHtml($buttonTitle) ?></span>
             </a>
         </div>
     </div>
